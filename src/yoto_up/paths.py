@@ -36,6 +36,7 @@ except Exception:
 
 # Standardized file and directory locations
 TOKENS_FILE = _BASE_CONFIG_DIR / "tokens.json"
+ENV_FILE = _BASE_CONFIG_DIR / ".env"
 UI_STATE_FILE = _BASE_CONFIG_DIR / "ui_state.json"
 
 OFFICIAL_ICON_CACHE_DIR = _BASE_DATA_DIR / ".yoto_icon_cache"
@@ -153,6 +154,7 @@ def save_playlists(cards: list[Card]) -> None:
 
 __all__ = [
     "TOKENS_FILE",
+    "ENV_FILE",
     "UI_STATE_FILE",
     "OFFICIAL_ICON_CACHE_DIR",
     "YOTOICONS_CACHE_DIR",
