@@ -32,7 +32,18 @@ from loguru import logger
 AUTHORIZE_URL = "https://login.yotoplay.com/authorize"
 TOKEN_URL = "https://login.yotoplay.com/oauth/token"
 AUDIENCE = "https://api.yotoplay.com"
-DEFAULT_SCOPE = "offline_access family:library:view"
+# See https://yoto.dev/authentication/scopes/. The app reads and writes MYO
+# content (/content, /media uploads, custom icons), reads the family library,
+# and reads/updates player config and status (/device-v2).
+DEFAULT_SCOPE = " ".join(
+    [
+        "offline_access",
+        "user:content:manage",  # includes user:content:view and user:icons:manage
+        "family:library:view",
+        "family:devices:manage",  # includes family:devices:view
+        "family:devices:control",
+    ]
+)
 
 REDIRECT_HOST = "localhost"
 BIND_HOST = "127.0.0.1"
