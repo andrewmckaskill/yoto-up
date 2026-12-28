@@ -4,6 +4,7 @@ import typer
 from yoto_up.models import Card, CardContent, CardMetadata, Chapter
 from yoto_up.tui import EditCardApp
 from yoto_up.yoto_api import YotoAPI
+from yoto_up.yoto_app.config import CLIENT_ID as DEFAULT_CLIENT_ID
 from yoto_up.logging_setup import setup_logging
 from rich import print as rprint
 from rich.console import Console
@@ -166,7 +167,10 @@ def apply_gain_plan(
 @app.callback()
 def main(
     client_id: str = typer.Option(
-        "RslORm04nKbhf04qb91r2Pxwjsn3Hnd5", "--client-id", "-c", help="Yoto client ID"
+        DEFAULT_CLIENT_ID,
+        "--client-id",
+        "-c",
+        help="Yoto client ID (defaults to $YOTO_CLIENT_ID, else the upstream client)",
     ),
     cache_requests: bool = typer.Option(
         True, "--cache-requests", "-r", help="Enable API request caching"

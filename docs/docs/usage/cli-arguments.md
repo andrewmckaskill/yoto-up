@@ -41,8 +41,8 @@ python yoto.py <command> --help
 ### Global options (callback)
 
 - `--client-id`, `-c` (string)
-  - Default: `RslORm04nKbhf04qb91r2Pxwjsn3Hnd5`
-  - Description: Yoto client ID
+  - Default: the `YOTO_CLIENT_ID` environment variable if set, otherwise `RslORm04nKbhf04qb91r2Pxwjsn3Hnd5`
+  - Description: Yoto client ID. The GUI also reads `YOTO_CLIENT_ID`. A custom client must allow the Authorization Code and Refresh Token grants and list `http://localhost:8550/oauth_callback` as a callback URL.
 
 - `--cache-requests`, `-r` (bool)
   - Default: `True`
