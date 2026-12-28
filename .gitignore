@@ -48,6 +48,8 @@ files/*
 
 tokens.json
 
+.env
+
 .yoto_icon_cache/
 .yotoicons_cache/
 .card_versions/
